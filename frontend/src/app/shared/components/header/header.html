@@ -1,0 +1,11 @@
+<header class="app-header">
+  <div class="logo">
+    Corporate Banking
+  </div>
+
+  <div class="header-right" *ngIf="tokenService.isLoggedIn()">
+    <button class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</header>

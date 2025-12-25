@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+
+  mongo:
+    image: mongo:6
+    container_name: loan-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: D:/virtusaDemo/loanpricing
+    container_name: loan-backend
+    ports:
+      - "9999:9999"
+    depends_on:
+      - mongo
+
+  frontend:
+    build: E:/Angular/loan-pricing-deal
+    container_name: loan-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
